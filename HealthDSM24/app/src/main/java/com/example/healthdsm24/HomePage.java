@@ -19,7 +19,9 @@ public class HomePage extends AppCompatActivity {
     private Button Measurement;
     private Button Education;
     private Button About;
+    private Button Logout;
     private TextView tvWelcomeUser;
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,10 +33,12 @@ public class HomePage extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
         tvWelcomeUser = (TextView) findViewById(R.id.tvWelcomeUser);
-        Measurement = (Button)findViewById(R.id.btMeasurement);
-        Education = (Button)findViewById(R.id.btEducation);
-        About = (Button)findViewById(R.id.btAbout);
+        Measurement = (Button) findViewById(R.id.btMeasurement);
+        Education = (Button) findViewById(R.id.btEducation);
+        About = (Button) findViewById(R.id.btAbout);
+        Logout = (Button) findViewById(R.id.btLogout);
 
         SharedPreferences mPreferences = PreferenceManager.getDefaultSharedPreferences(this);
         String userName = mPreferences.getString("key", "");
@@ -45,31 +49,42 @@ public class HomePage extends AppCompatActivity {
         }
 
         Measurement.setOnClickListener(new View.OnClickListener() {
-                                           @Override
-                                           public void onClick(View v) {
-                                               Intent intent = new Intent(HomePage.this, Measurement.class);
-                                               startActivity(intent);
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(HomePage.this, Measurement.class);
+                startActivity(intent);
+            }
+        });
 
-                                           }
-                                       }
-        );
         Education.setOnClickListener(new View.OnClickListener() {
-                                       @Override
-                                       public void onClick(View v) {
-                                           Intent intent = new Intent(HomePage.this, Education.class);
-                                           startActivity(intent);
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(HomePage.this, Education.class);
+                startActivity(intent);
+            }
+        });
 
-                                       }
-                                   }
-        );
         About.setOnClickListener(new View.OnClickListener() {
-                                       @Override
-                                       public void onClick(View v) {
-                                           Intent intent = new Intent(HomePage.this, About.class);
-                                           startActivity(intent);
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(HomePage.this, About.class);
+                startActivity(intent);
+            }
+        });
 
-                                       }
-                                   }
-        );
+        Logout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                SharedPreferences mPreferences = PreferenceManager.getDefaultSharedPreferences(HomePage.this);
+                SharedPreferences.Editor mEditor = mPreferences.edit();
+                mEditor.remove("key");
+                mEditor.apply();
+
+                Intent intent = new Intent(HomePage.this, MainActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            }
+        });
     }
 }
