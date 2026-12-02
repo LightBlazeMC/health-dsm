@@ -18,6 +18,7 @@ import androidx.preference.PreferenceManager;
 public class HomePage extends AppCompatActivity {
     private Button Measurement;
     private Button Education;
+    private Button About;
     private TextView tvWelcomeUser;
     @SuppressLint("MissingInflatedId")
     @Override
@@ -33,6 +34,7 @@ public class HomePage extends AppCompatActivity {
         tvWelcomeUser = (TextView) findViewById(R.id.tvWelcomeUser);
         Measurement = (Button)findViewById(R.id.btMeasurement);
         Education = (Button)findViewById(R.id.btEducation);
+        About = (Button)findViewById(R.id.btAbout);
 
         SharedPreferences mPreferences = PreferenceManager.getDefaultSharedPreferences(this);
         String userName = mPreferences.getString("key", "");
@@ -55,6 +57,15 @@ public class HomePage extends AppCompatActivity {
                                        @Override
                                        public void onClick(View v) {
                                            Intent intent = new Intent(HomePage.this, Education.class);
+                                           startActivity(intent);
+
+                                       }
+                                   }
+        );
+        About.setOnClickListener(new View.OnClickListener() {
+                                       @Override
+                                       public void onClick(View v) {
+                                           Intent intent = new Intent(HomePage.this, About.class);
                                            startActivity(intent);
 
                                        }
