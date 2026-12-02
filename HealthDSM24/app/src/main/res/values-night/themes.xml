@@ -5,5 +5,15 @@
         <item name="colorPrimary">@color/blue_dark_primary</item>
         <item name="colorSecondary">@color/blue_secondary</item>
         <item name="android:windowBackground">@color/blue_dark_background</item>
+
+        <!-- Focus & Accent customization -->
+        <item name="colorControlActivated">@color/light_grey</item>
+        <item name="colorControlHighlight">@color/light_grey</item>
+
+        <!-- White text customization -->
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/white</item>
+        <item name="android:editTextColor">@color/white</item>
     </style>
 </resources>

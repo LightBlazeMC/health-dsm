@@ -14,6 +14,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:text="About HealthDSM24"
+        android:textColor="@color/white"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -26,8 +27,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="Version 1.0"
+        android:textColor="@color/white"
         android:textSize="14sp"
-        android:textColor="@android:color/darker_gray"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvAboutTitle" />
@@ -37,9 +38,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:text="HealthDSM24 is a Digital Self-Management system designed to help users track health measurements and access educational materials for better health management."
-        android:textSize="16sp"
         android:lineSpacingExtra="4dp"
+        android:text="HealthDSM24 is a Digital Self-Management system designed to help users track health measurements and access educational materials for better health management."
+        android:textColor="@color/white"
+        android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvAboutVersion" />
@@ -50,6 +52,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="48dp"
         android:text="Back to Menu"
+        android:textColor="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

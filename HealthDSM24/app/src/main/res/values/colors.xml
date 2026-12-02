@@ -2,12 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="light_grey">#D3D3D3</color>
 
     <!-- Blue Theme Palette -->
     <color name="blue_primary">#1565C0</color>
     <color name="blue_primary_variant">#0D47A1</color>
     <color name="blue_secondary">#1E88E5</color>
-    <color name="blue_background">#EBF3FA</color>
+    <color name="blue_background">#4287f5</color>
     <color name="blue_surface">#FFFFFF</color>
     <color name="blue_on_primary">#FFFFFF</color>
     <color name="blue_dark_primary">#90CAF9</color>

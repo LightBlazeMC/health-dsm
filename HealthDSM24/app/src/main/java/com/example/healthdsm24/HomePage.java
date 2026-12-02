@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -79,6 +80,8 @@ public class HomePage extends AppCompatActivity {
                 SharedPreferences.Editor mEditor = mPreferences.edit();
                 mEditor.remove("key");
                 mEditor.apply();
+
+                Toast.makeText(HomePage.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
 
                 Intent intent = new Intent(HomePage.this, MainActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
