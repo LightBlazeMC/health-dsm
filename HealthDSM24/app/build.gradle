@@ -8,8 +8,8 @@ android {
 
     defaultConfig {
         applicationId "com.example.healthdsm24"
-        minSdk 24
-        targetSdk 34
+        minSdk 34
+        targetSdk 37
         versionCode 1
         versionName "1.0"
 
