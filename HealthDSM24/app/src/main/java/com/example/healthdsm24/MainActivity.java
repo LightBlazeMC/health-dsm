@@ -50,21 +50,21 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void validate(String userName, String userPass) {
-        Log.e("validate", "before if" + userName);
-        Log.e("validate", "before if" + userPass);
+        //Log.e("validate", "before if" + userName);
+        //Log.e("validate", "before if" + userPass);
         if ((userName.equals("John")) && (userPass.equals("1234"))) {
             mPreferences = PreferenceManager.getDefaultSharedPreferences(this);
             mEditor = mPreferences.edit();
             mEditor.putString("key", userName);
             mEditor.commit();
             String id = mPreferences.getString("key", "");
-            Log.e("validate", "id of sharedpref " + id);
+            //Log.e("validate", "id of sharedpref " + id);
 
             Toast.makeText(MainActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(MainActivity.this, HomePage.class);
             startActivity(intent);
-            Log.e("validate", "inside if");
+            //Log.e("validate", "inside if");
         } else {
             Toast.makeText(MainActivity.this, "Incorrect username or password", Toast.LENGTH_SHORT).show();
         }

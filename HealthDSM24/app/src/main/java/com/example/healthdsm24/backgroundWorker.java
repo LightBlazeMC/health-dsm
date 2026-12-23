@@ -30,18 +30,18 @@ public class backgroundWorker extends AsyncTask<String, Void, String> {
     @Override
     protected String doInBackground(String... params) {
 
-        Log.e("doinbackground", "inside of doinbackground1" + params[0]);
-        Log.e("doinbackground", "inside of doinbackground2" + params[1]);
-        Log.e("doinbackground", "inside of doinbackground3" + params[2]);
+        //Log.e("doinbackground", "inside of doinbackground1" + params[0]);
+        //Log.e("doinbackground", "inside of doinbackground2" + params[1]);
+        //Log.e("doinbackground", "inside of doinbackground3" + params[2]);
         String type = params[0];
         //String login_url = "http://10.0.2.2/android_connect/send.php";
 
         if (type.equals("send")){
             //   String login_url = "http://10.144.127.124/android_connect/send.php";
             String login_url = "https://kunet.kingston.ac.uk/k2120853/android_connect/send.php";
-            Log.e("doinbackground", "inside if of of doinbackground");
+            //Log.e("doinbackground", "inside if of of doinbackground");
             try {
-                Log.e("doinbackground", "inside try of doinbackground");
+                //Log.e("doinbackground", "inside try of doinbackground");
                 String id = params[1];
                 String Measurement = params[2];
                 URL url = new URL(login_url);
@@ -128,7 +128,7 @@ public class backgroundWorker extends AsyncTask<String, Void, String> {
         //  alertDialog = new AlertDialog.Builder(context).create();
 
         //  alertDialog.setTitle("Login Status");
-        Log.e("onPreExecute", "inside of onPreExecute");
+        //Log.e("onPreExecute", "inside of onPreExecute");
     }
 
     @Override
