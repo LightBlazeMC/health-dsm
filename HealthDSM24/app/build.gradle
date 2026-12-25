@@ -8,8 +8,8 @@ android {
 
     defaultConfig {
         applicationId "com.example.healthdsm24"
-        minSdk 24
-        targetSdk 34
+        minSdk 34
+        targetSdk 37
         versionCode 1
         versionName "1.0"
 
@@ -18,7 +18,8 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            debuggable false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

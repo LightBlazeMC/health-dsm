@@ -42,7 +42,7 @@ public class Measurement extends AppCompatActivity {
         SharedPreferences.Editor editor = mPreferences.edit();
         String id = mPreferences.getString("key", "");
 
-        Log.e("OnSend", "inside of OnSend" + type + id + Measurement);
+        //Log.e("OnSend", "inside of OnSend" + type + id + Measurement);
         backgroundWorker BackgroundWorker = new backgroundWorker(this);
         BackgroundWorker.execute(type, id, Measurement);
     }
