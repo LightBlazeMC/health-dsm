@@ -46,7 +46,11 @@ public class backgroundWorker extends AsyncTask<String, Void, String> {
                 String Measurement = params[2];
                 URL url = new URL(login_url);
                 HttpURLConnection httpURLConnection = (HttpURLConnection)url.openConnection();
+                httpURLConnection.setConnectTimeout(10000);
+                httpURLConnection.setReadTimeout(10000);
                 httpURLConnection.setRequestMethod("POST");
+                httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+                httpURLConnection.setRequestProperty("Accept", "*/*");
                 httpURLConnection.setDoOutput(true);
                 httpURLConnection.setDoInput(true);
                 OutputStream outputStream = httpURLConnection.getOutputStream();
@@ -57,88 +61,57 @@ public class backgroundWorker extends AsyncTask<String, Void, String> {
                 bufferedWriter.flush();
                 bufferedWriter.close();
                 outputStream.close();
-                InputStream inputStream = httpURLConnection.getInputStream();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream,"iso-8859-1"));
-                String result="";
-                String line="";
-                while((line = bufferedReader.readLine())!= null) {
-                    result += line;
+
+                int responseCode = httpURLConnection.getResponseCode();
+                if (responseCode == HttpURLConnection.HTTP_OK) {
+                    InputStream inputStream = httpURLConnection.getInputStream();
+                    BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream,"iso-8859-1"));
+                    StringBuilder resultBuilder = new StringBuilder();
+                    String line;
+                    while((line = bufferedReader.readLine()) != null) {
+                        resultBuilder.append(line);
+                    }
+                    bufferedReader.close();
+                    inputStream.close();
+                    httpURLConnection.disconnect();
+
+                    String resultText = resultBuilder.toString().trim();
+                    if (resultText.isEmpty()) {
+                        return "Measurement sent successfully";
+                    }
+                    return resultText;
+                } else {
+                    httpURLConnection.disconnect();
+                    return "Error: Server returned HTTP " + responseCode;
                 }
-                bufferedReader.close();
-                inputStream.close();
-                httpURLConnection.disconnect();
-                return result;
 
-            }catch (MalformedURLException e) {
-
-                e.printStackTrace();
+            } catch (MalformedURLException e) {
+                Log.e("backgroundWorker", "Malformed URL exception", e);
+                return "Error: Invalid URL";
+            } catch (java.net.UnknownHostException e) {
+                Log.e("backgroundWorker", "Unknown host exception", e);
+                return "Error: Unable to resolve server host. Check network/DNS.";
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e("backgroundWorker", "IO exception", e);
+                return "Error: Connection failed (" + e.getMessage() + ")";
             }
-
-
         }
-        //  if (type.equals("receive")){
-        //      String login_url = "http://10.144.127.124/android_connect/receive.php";
-        //      Log.e("doinbackground", "inside if of of doinbackground");
-        //      try {
-        //          Log.e("doinbackground", "inside try of doinbackground");
-        // String id = params[1];
-        //String Measurement = params[2];
-        //          URL url = new URL(login_url);
-        //          HttpURLConnection httpURLConnection = (HttpURLConnection)url.openConnection();
-//                httpURLConnection.setRequestMethod("POST");
-//                httpURLConnection.setDoOutput(true);
-//                httpURLConnection.setDoInput(true);
-//                OutputStream outputStream = httpURLConnection.getOutputStream();
-//                BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(outputStream, "UTF-8"));
-//                String post_data = URLEncoder.encode("id","UTF-8")+"="+URLEncoder.encode(id,"UTF-8")+"&"
-//                        +URLEncoder.encode("Measurement","UTF-8")+"="+URLEncoder.encode(Measurement,"UTF-8");
-//                bufferedWriter.write(post_data);
-//                bufferedWriter.flush();
-//                bufferedWriter.close();
-//                outputStream.close();
-        //         InputStream inputStream = httpURLConnection.getInputStream();
-        //         BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream,"iso-8859-1"));
-        //         String result="";
-        //         String line="";
-        //         while((line = bufferedReader.readLine())!= null) {
-        //             result += line;
-        //         }
-        //         bufferedReader.close();
-        //         inputStream.close();
-        //         httpURLConnection.disconnect();
-        //         return result;
-
-        //     }catch (MalformedURLException e) {
-
-        //         e.printStackTrace();
-        //     } catch (IOException e) {
-        //         e.printStackTrace();
-        //     }
-
-
-        //}
-
         return null;
     }
 
     @Override
     protected void onPreExecute() {
-        //  alertDialog = new AlertDialog.Builder(context).create();
-
-        //  alertDialog.setTitle("Login Status");
-        //Log.e("onPreExecute", "inside of onPreExecute");
     }
 
     @Override
     protected void onPostExecute(String result) {
-
-        Toast.makeText(context.getApplicationContext(), result, Toast.LENGTH_SHORT).show();
-
-        //    alertDialog.setMessage(result);
-        //    alertDialog.show();
-
+        if (context != null) {
+            if (result != null && !result.trim().isEmpty()) {
+                Toast.makeText(context.getApplicationContext(), result, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(context.getApplicationContext(), "Measurement sent successfully", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     @Override

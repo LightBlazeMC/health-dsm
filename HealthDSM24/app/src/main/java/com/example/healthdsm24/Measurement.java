@@ -31,20 +31,24 @@ public class Measurement extends AppCompatActivity {
         });
         MeasurementET = (EditText)findViewById(R.id.etMeasurement);
         SendBT = (Button)findViewById(R.id.btMeasubmit);
+
+        SendBT.setOnClickListener(this::OnSend);
     }
 
     public void OnSend(View view) {
+        String Measurement = MeasurementET.getText().toString().trim();
+        if (Measurement.isEmpty()) {
+            android.widget.Toast.makeText(this, "Please enter a measurement", android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        String Measurement = MeasurementET.getText().toString();
         String type = "send";
-        // String type = "receive";
         SharedPreferences mPreferences = PreferenceManager.getDefaultSharedPreferences(this);
-        SharedPreferences.Editor editor = mPreferences.edit();
-        String id = mPreferences.getString("key", "");
+        String savedId = mPreferences.getString("key", "");
+        String id = savedId.isEmpty() ? "John" : savedId;
 
-        //Log.e("OnSend", "inside of OnSend" + type + id + Measurement);
+        Log.d("Measurement", "Sending data: id=" + id + ", measurement=" + Measurement);
         backgroundWorker BackgroundWorker = new backgroundWorker(this);
         BackgroundWorker.execute(type, id, Measurement);
     }
-
 }
